@@ -1,13 +1,13 @@
 [
   {
     "id": 1,
-    "waterAmount": 0.20,
+    "waterAmount": 0.30,
     "pipePosition": { "x": 7.5, "y": 5.5 }, 
     "developerNote": "As coordenadas do y estão invertidas, X vai de 0 a 10, Y vai de 0 a 6",
     "waterShapes": [
       {
         "type": "box",
-        "halfWidth": 4, "halfHeight": 2,
+        "halfWidth": 3.0, "halfHeight": 3.0,
         "x": 5, "y": 2,
         "canGoThroughDirt": false
       }
@@ -54,7 +54,7 @@
   },
     {
     "id": 2,
-    "waterAmount": 0.15,
+    "waterAmount": 0.30,
     "pipePosition": { "x": 7.5, "y": 5.5 },
     "treatmentStations": [{ "x": 9, "y": 3, "width": 1, "height": 1.5 }],
     "waterShapes": [
@@ -127,7 +127,7 @@
   },
   {
     "id": 3,
-    "waterAmount": 1.1,
+    "waterAmount": 0.70,
     "pipePosition": { "x": 7.5, "y": 6.5 }, 
     "treatmentStations": [
       { "x": 2, "y": 3.2, "width": 1.3, "height": 1.0, "capacity": 80 },
@@ -137,7 +137,7 @@
       {
         "type": "box",
         "halfWidth": 1.5, "halfHeight": 1.0,
-        "x": 8.2, "y": 1.0,
+        "x": 8.2, "y": 1.2,
         "canGoThroughDirt": false
       }
     ],
