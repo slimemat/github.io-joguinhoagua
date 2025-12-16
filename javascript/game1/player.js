@@ -24,6 +24,7 @@ export default class Player {
         this.element.style.position = "absolute";
         this.element.style.width = "120px";
         this.element.style.height = "120px";
+        this.element.style.imageRendering = "pixelated";
         this.game.canvas.appendChild(this.element);
 
         // Posição inicial e velocidade

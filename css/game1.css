@@ -98,13 +98,33 @@ body, html {
 
 .gameCanvas {
     position: relative;
-    width: 80vw;
-    height: 70vh;
-    border: 3px solid white;
-    background-color: rgba(225, 0, 255, 0.0);
-    margin: 20px auto 0;
 
+    /* 1. TAMANHO LÓGICO (Moderado) */
+    /* Aumentamos de 80vw para 100vw. 
+       Isso dá +25% de espaço de tela para o personagem andar. */
+    width: 100vw;
+    height: 87.5vh; /* Aumentado proporcionalmente (era 70vh) */
+
+    /* 2. O ZOOM (Suave) */
+    /* Encolhemos para 80% do tamanho. 
+       Visualmente, o canvas vai ocupar o mesmo espaço de antes (aprox 80vw da tela),
+       mas caberá mais coisas dentro dele. */
+    transform: translateX(-50%) scale(0.8);
+
+    /* 3. CENTRALIZAÇÃO */
+    left: 50%;
+    transform-origin: top center;
+
+    /* Estilos Visuais (Mantidos) */
+    background-color: rgba(225, 0, 255, 0.0);
+    margin-top: 20px;
+    
+    /* A borda precisa ser levemente mais grossa para compensar o zoom */
+    border: 4px solid white; 
     box-shadow: 0 0 0 100vw rgba(0, 0, 0, 0.2);
+    
+    /* Performance */
+    will-change: transform;
 }
 
 .item {

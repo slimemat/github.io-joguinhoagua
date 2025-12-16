@@ -195,33 +195,52 @@ class Game {
 
     /**
      * Clears the old level and sets up all objects for the new level.
+     * Uses "Delta Counting" to ignore zombie particles.
      * @param {number} levelIndex - The index of the level to load.
      */
     loadLevel(levelIndex) {
-        // ADDED: Resets the win flag for the new level
-        this.levelWon = false; 
+        //console.log(`%c[System] Loading Level ${levelIndex}...`, 'color: yellow; font-weight: bold;');
 
+        this.levelWon = false;
+
+        // Clean up Bodies
         for (let body = this.world.GetBodyList(); body; body = body.GetNext()) {
             this.world.DestroyBody(body);
         }
+
+        // Clean up Particles (Standard Request)
         const particleSystem = this.world.GetParticleSystemList();
-        const particleCount = particleSystem.GetParticleCount();
-        if (particleCount > 0) {
-            for (let i = particleCount - 1; i >= 0; i--) {
+        const oldParticleCount = particleSystem.GetParticleCount();
+        
+        if (oldParticleCount > 0) {
+            //console.log(`[Cleanup] Requesting destruction of ${oldParticleCount} particles...`);
+            for (let i = oldParticleCount - 1; i >= 0; i--) {
                 particleSystem.DestroyParticle(i);
             }
         }
 
         this.uiManager.hideWinMessage();
-        
-        this.initialParticleCount = 0;
         this.collectedParticleCount = 0;
 
+        // --- THE DELTA FIX ---
+        // We take a snapshot of the count (which includes zombies) right now.
+        const countBeforeBuild = particleSystem.GetParticleCount();
+
+        // 3. Build Level
         const levelData = window.levels[levelIndex];
-        
         this.terrainManager.initialize(levelData.terrain);
+        
+        // Build the new particles
         this.levelBuilder.build(levelData, this.terrainManager.getTerrainGrid());
         this.terrainManager.rebuildBodies();
+
+        const countAfterBuild = particleSystem.GetParticleCount();
+
+        this.initialParticleCount = countAfterBuild - countBeforeBuild;
+        // ---------------------
+
+        //console.log(`[Delta Check] Before: ${countBeforeBuild} | After: ${countAfterBuild}`);
+        //console.log(`%c[Ready] True Particle Count: ${this.initialParticleCount}`, 'color: green; font-weight: bold;');
     }
 
     /**
@@ -233,9 +252,10 @@ class Game {
                 this.terrainManager.rebuildBodies();
             }
             this.world.Step(1 / 60, 10, 10);
-            
+
             const particleStates = this.particleManager.update();
-            
+
+            // --- AUDIO LOGIC ---
             if (particleStates.contaminationHappened) {
                 this.audioManager.startSizzle();
                 this.sizzleCooldown = 10;
@@ -257,14 +277,29 @@ class Game {
             } else {
                 this.audioManager.stopToxicRush();
             }
+            // -------------------
 
-            const goalAmount = Math.floor(this.initialParticleCount * window.levels[this.currentLevelIndex].waterAmount);
+            // Calculate Goal
+            const percentage = window.levels[this.currentLevelIndex].waterAmount;
+            const goalAmount = Math.floor(this.initialParticleCount * percentage);
+
             this.uiManager.updateScore(this.collectedParticleCount, goalAmount);
+
+            // --- DEBUG LOGGING ---
+            /*
+            // Only log every 60 frames (approx 1 second) to avoid flooding the console
+            if (!this.debugFrame) this.debugFrame = 0;
+            this.debugFrame++;
             
-            // MODIFIED: This is the new win logic
+            if (this.debugFrame % 60 === 0) {
+                console.log(`[GameLoop] Total: ${this.initialParticleCount} | Goal (${percentage*100}%): ${goalAmount} | Collected: ${this.collectedParticleCount}`);
+            }
+            // ---------------------
+            */
+
             if (!this.levelWon && this.collectedParticleCount >= goalAmount && this.initialParticleCount > 0) {
-                this.levelWon = true; 
-                
+                this.levelWon = true;
+
                 const isLastLevel = this.currentLevelIndex === window.levels.length - 1;
 
                 if (isLastLevel) {
