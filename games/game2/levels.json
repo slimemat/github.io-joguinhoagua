@@ -127,17 +127,17 @@
   },
   {
     "id": 3,
-    "waterAmount": 1.3,
+    "waterAmount": 1.1,
     "pipePosition": { "x": 7.5, "y": 6.5 }, 
     "treatmentStations": [
-      { "x": 5, "y": 5, "width": 1.5, "height": 0.3, "capacity": 50 },
-      { "x": 5, "y": 4, "width": 1.5, "height": 0.3, "capacity": 50 }
+      { "x": 2, "y": 3.2, "width": 1.3, "height": 1.0, "capacity": 80 },
+      { "x": 3, "y": 3.2, "width": 0.3, "height": 1.0, "capacity": 80 }
     ],
     "waterShapes": [
       {
         "type": "box",
         "halfWidth": 1.5, "halfHeight": 1.0,
-        "x": 8.2, "y": 1.5,
+        "x": 8.2, "y": 1.0,
         "canGoThroughDirt": false
       }
     ],
@@ -152,33 +152,63 @@
       },
       {
         "type": "block",
-        "x": 5, "y": 3.5,
-        "halfWidth": 0.3, "halfHeight": 2.5
+        "x": 5, "y": 2.5,
+        "halfWidth": 0.3, "halfHeight": 1.5
       },
       {
         "type": "block",
-        "x": 2.5, "y": 3,
+        "x": 5, "y": 5.9,
+        "halfWidth": 0.3, "halfHeight": 1.5
+      },
+      {
+        "type": "block",
+        "x": 2.5, "y": 3.2,
         "halfWidth": 0.1, "halfHeight": 0.3
       },
       {
         "type": "block",
-        "x": 7.5, "y": 3,
-        "halfWidth": 0.1, "halfHeight": 0.3
+        "x": 5.5, "y": 3,
+        "halfWidth": 0.3, "halfHeight": 0.3
       },
       {
         "type": "block",
-        "x": 7.5, "y": 3,
-        "halfWidth": 0.5, "halfHeight": 0.1
+        "x": 6.5, "y": 3,
+        "halfWidth": 0.5, "halfHeight": 0.5
       },
       {
         "type": "block",
         "x": 8.8, "y": 4.2,
+        "halfWidth": 0.2, "halfHeight": 0.2
+      },
+      {
+        "type": "block",
+        "x": 7.4, "y": 4.0,
+        "halfWidth": 0.2, "halfHeight": 0.2
+      },
+      {
+        "type": "block",
+        "x": 2.5, "y": 3.2,
         "halfWidth": 0.5, "halfHeight": 0.1
       },
       {
         "type": "block",
-        "x": 2.5, "y": 3,
-        "halfWidth": 0.5, "halfHeight": 0.1
+        "x": 3.5, "y": 4.7,
+        "halfWidth": 0.1, "halfHeight": 0.5
+      },
+      {
+        "type": "block",
+        "x": 7.8, "y": 4.0,
+        "halfWidth": 0.1, "halfHeight": 0.1
+      },
+      {
+        "type": "block",
+        "x": 8.0, "y": 3.9,
+        "halfWidth": 0.1, "halfHeight": 0.1
+      },
+      {
+        "type": "block",
+        "x": 8.3, "y": 4.1,
+        "halfWidth": 0.1, "halfHeight": 0.1
       },
       {
         "type": "block",
@@ -192,10 +222,10 @@
       "                     ",
       "                     ",
       "xxxxxxxxxxxxxxxxxxxxx",
-      "xxxxxxxxxxxxxxxxxxxxx",
-      "xxxxxxxxxxxxxxxxxxxxx",
-      "xxxxxxxxxxxxxxxxxxxxx",
-      "xxxxxxxxxxxxxxxxxxxxx",
+      "xxxxxxx  xxxxxxxxxxxx",
+      "xxx     xxxxxxxxxxxxx",
+      "xxxxxxxxxxx    xxxxxx",
+      "xxxxxxxxxxxx     xxxx",
       "xxxxxxxxxxxxxxxxxxxxx"
     ]
   }
