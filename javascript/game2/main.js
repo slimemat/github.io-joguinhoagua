@@ -286,6 +286,7 @@ class Game {
             this.uiManager.updateScore(this.collectedParticleCount, goalAmount);
 
             // --- DEBUG LOGGING ---
+            /*
             // Only log every 60 frames (approx 1 second) to avoid flooding the console
             if (!this.debugFrame) this.debugFrame = 0;
             this.debugFrame++;
@@ -294,6 +295,7 @@ class Game {
                 console.log(`[GameLoop] Total: ${this.initialParticleCount} | Goal (${percentage*100}%): ${goalAmount} | Collected: ${this.collectedParticleCount}`);
             }
             // ---------------------
+            */
 
             if (!this.levelWon && this.collectedParticleCount >= goalAmount && this.initialParticleCount > 0) {
                 this.levelWon = true;

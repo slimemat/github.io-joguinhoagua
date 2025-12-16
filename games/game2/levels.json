@@ -7,8 +7,8 @@
     "waterShapes": [
       {
         "type": "box",
-        "halfWidth": 3.0, "halfHeight": 3.0,
-        "x": 5, "y": 2,
+        "halfWidth": 4.8, "halfHeight": 0.8,
+        "x": 5, "y": 1.2,
         "canGoThroughDirt": false
       }
     ],
@@ -60,16 +60,14 @@
     "waterShapes": [
       {
         "type": "box",
-        "halfWidth": 2,
-        "halfHeight": 2,
-        "x": 3,
-        "y": 2.75,
-        "canGoThroughDirt": false
+        "halfWidth": 1.4, "halfHeight": 0.8,
+        "x": 2.2,
+        "y": 3.10,
+        "canGoThroughDirt": true
       },
       {
         "type": "box",
-        "halfWidth": 1.0,
-        "halfHeight": 1.0,
+        "halfWidth": 1.0, "halfHeight": 1.0,
         "x": 2,
         "y": 1.4,
         "canGoThroughDirt": false
